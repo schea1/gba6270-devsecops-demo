@@ -3,13 +3,15 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                // your build commands here
+                echo 'Build stage running'
+                // Replace or add your real build commands below, e.g.:
+                // sh 'ls -la'
             }
         }
     }
     post {
         success {
-            archiveArtifacts artifacts: 'dist/**', followSymlinks: false
+            archiveArtifacts artifacts: '**', followSymlinks: false, allowEmptyArchive: true
         }
     }
 }
